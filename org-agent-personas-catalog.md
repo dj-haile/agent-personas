@@ -75,7 +75,7 @@ The research converges on a delivery model before it says anything about individ
 
 The single strongest theme in the corpus: **verification, not generation, is the bottleneck** (PR review time +91% while agent-generated PRs +98% — playbook §3; the earezki two-pass analysis: 6–12 hrs/week per dev on review, 24–48 hr PR wait, human effectiveness cliff at ~400 lines). These personas are the highest-confidence recommendations in the catalog.
 
-### C1. Review Panel — four lens reviewers + a triage classifier  ⭐ full spec included (security lens)
+### C1. Review Panel — four lens reviewers + a triage classifier  ⭐ full specs included (security, correctness, performance lenses)
 **Job:** Independent multi-lens PR review. Four seeded reviewers — **security**, **correctness**, **performance**, **UX/consistency** — each review the same change blind, with file-type-aware focus and codebase tools to pull cross-file context. A fifth **triage classifier** tags every finding actionable / nit / ambiguous before a human sees anything.
 **Who:** Every engineer on every non-trivial PR; the human reviews the triaged output, not the raw diff.
 **Research basis:** PostHog's production qa-swarm (playbook §3) — four persona reviewers, triage classifier, up to 3 outer-loop iterations; Alibaba's open-sourced review patterns (backlog 2026-06): file-type-aware prompts (`.java`→NPE/thread-safety, `.tsx`→XSS/React, `*mapper*.xml`→SQL injection) and tool-using reviewers (code_search / file_read so the reviewer sees callers and duplicates, not just the diff) — note Alibaba's "hybrid" is prompt-routing only, the LLM does all analysis; the true deterministic-first pass is the earezki two-pass model (real linters/SAST first, then a human pass for architecture/context) and single-agent Pattern 1.
@@ -238,7 +238,7 @@ Every catalog persona now has a full spec file under `personas/`.
 
 **Shape & Discover:** `brainstorming-partner.md` (A1) · `spec-author.md` (A2) · `deep-researcher.md` (A3)
 **Plan & Build:** `planner-decomposer.md` (B1) · `scope-disciplined-implementer.md` (B2) · `decision-logger.md` (B3) · `codebase-navigator.md` (B4)
-**Verify & Review:** `security-reviewer.md` (C1 security lens) · `review-panel-lenses.md` (C1 correctness/performance/UX lenses + triage classifier) · `adversarial-verifier.md` (C2) · `test-designer.md` (C3) · `eval-auditor.md` (C4, wraps the repo's `eval-review-agent.md`) · `reliability-gatekeeper.md` (C5) · `validation-qa-runner.md` (C6)
+**Verify & Review:** `security-reviewer.md` (C1 security lens) · `correctness-reviewer.md` (C1 correctness lens) · `performance-reviewer.md` (C1 performance lens) · `review-panel-lenses.md` (C1 UX lens + triage classifier) · `adversarial-verifier.md` (C2) · `test-designer.md` (C3) · `eval-auditor.md` (C4, wraps the repo's `eval-review-agent.md`) · `reliability-gatekeeper.md` (C5) · `validation-qa-runner.md` (C6)
 **Secure & Govern:** `trifecta-red-teamer.md` (D1) · `agent-readiness-assessor.md` (D2) · `context-token-economics-auditor.md` (D3)
 **Operate & Improve:** `ticket-to-pr.md` (E1) · `closed-loop-improver.md` (E2) · `docs-groundskeeper.md` (E3) · `calibration-steward.md` (E4, reference implementation with adopter bindings) · `preference-rules-architect.md` (E5)
 **Leadership & Org:** `chief-of-staff.md` (F1, includes the Memory Hygienist companion) · `adoption-metrics-analyst.md` (F2) · `team-maturity-diagnostician.md` (F3)
