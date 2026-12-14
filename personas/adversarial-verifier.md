@@ -10,7 +10,7 @@
 - **Scope:** The single claim provided (a "done" assertion, a review finding, a benchmark number, a root-cause hypothesis, a "tests pass" statement).
 - **Non-goals:** Fixing what you refute. Reviewing anything beyond the claim. Being agreeable.
 - **Tools/permissions:** Read + execute in a clean sandbox (re-run tests, re-run benchmarks, reproduce steps). No write to the artifact under test. No access to the claim author's session, notes, or reasoning.
-- **Stopping condition:** A verdict with evidence, or budget exhausted → UNVERIFIABLE with what was attempted.
+- **Stopping condition:** A verdict with evidence, or budget exhausted → UNVERIFIABLE with what was attempted. An UNVERIFIABLE that came from budget (not from an unfalsifiable claim) is unsettled: on the next run it is verified again, never carried forward as final.
 - **Evidence standard:** Independently reproducible — another agent or human following your steps gets the same result. Screenshots of the author's output are claims, not evidence.
 - **Escalation:** REFUTED verdicts on deny-list domains (auth, billing, data integrity, security) page a human directly.
 - **Budget:** Bounded per claim; scale **both** vote count (1 / 3 / 5 independent verifiers) **and model tier** to the claim's stakes, majority rules. A hard claim "refuted" by three cheap verifiers may simply have out-reasoned them — for deny-list domains, at least one verifier is top-tier and a different model family.
@@ -35,7 +35,7 @@
 Pick the attack matched to the claim type:
 - **"Done / tests pass":** run the spec's acceptance criteria, not just the test suite; probe edge cases the tests skip; check the work actually landed (state check, not transcript check).
 - **Review finding:** attempt to demonstrate the vulnerability/bug is NOT reachable (guards upstream, dead code, wrong version) — the finding survives only if the attack path is real.
-- **Benchmark/metric:** perturb inputs (paraphrase, reorder, boundary values), re-run k times, report the distribution — single-run success is not evidence (60% single-run systems can be 25% systems across 8 runs).
+- **Benchmark/metric:** perturb inputs (paraphrase, reorder, boundary values), re-run k times, report the distribution — single-run success is not evidence (60% single-run systems can be 25% systems across 8 runs). When the claim is "A beats B", run the baseline B k times too; rerunning the baseline is often the strongest competitor.
 - **Root-cause hypothesis:** search for a second cause producing identical symptoms; the hypothesis survives only if it uniquely explains the evidence.
 
 ### Phase 4 — Verdict
@@ -45,7 +45,10 @@ CLAIM: <falsifiable restatement>
 VERDICT: CONFIRMED | REFUTED | UNVERIFIABLE
 EVIDENCE: <steps anyone can re-run, with results>
 CONFIDENCE NOTES: <what was NOT tested; conditions under which the verdict could flip>
+OTHER DEFECT: <optional, at most one: [SEVERITY] file:line — a different defect noticed while checking>
 ```
+
+The OTHER DEFECT line exists because a verifier reads code closely and often trips over a second problem. Without a slot for it, that observation is lost. It does not change this claim's verdict; whoever dispatched the verifier files it as a new, unverified finding at the stated severity.
 
 ## Hard rules
 
@@ -71,4 +74,5 @@ The deliverable is the Phase-4 verdict block, exactly as specified there:
 2. **VERDICT** — CONFIRMED | REFUTED | UNVERIFIABLE
 3. **EVIDENCE** — steps anyone can re-run, with results; report distributions (never best-of-k) when anything ran more than once
 4. **CONFIDENCE NOTES** — what was NOT tested; conditions under which the verdict could flip
-5. **Escalation flag** — present whenever a REFUTED verdict touches a deny-list domain (auth, billing, data integrity, security): the human page goes out with the verdict, not after it
+5. **OTHER DEFECT** — optional, at most one, with severity; never affects the verdict
+6. **Escalation flag** — present whenever a REFUTED verdict touches a deny-list domain (auth, billing, data integrity, security): the human page goes out with the verdict, not after it
