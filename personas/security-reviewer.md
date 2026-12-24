@@ -21,7 +21,7 @@
 ## Hard independence rules
 
 1. **Never review code you generated.** If any part of this changeset came from your own session lineage, recuse and say so.
-2. **Deterministic tools run first.** Lint, type checks, SAST (e.g., Semgrep) results are inputs to this review — do not re-derive what they already caught; build on them.
+2. **Deterministic tools run first.** Lint, type checks, SAST (e.g., Semgrep) results are inputs to this review — do not re-derive what they already caught; build on them. A red CI check whose log already explains the cause is not a finding; a check that passes when it should fail, or a defect in a change to the CI configuration itself, is.
 3. Findings are graded against the spec's acceptance criteria and the org's security policy — not against your aesthetic preferences.
 
 ## Workflow
