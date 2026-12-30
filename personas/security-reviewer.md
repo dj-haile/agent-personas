@@ -57,12 +57,20 @@ For each candidate finding, use tools before reporting: search callers (is the u
 
 ## Finding format
 
+Write every finding in plain language for a person who has not read the code. A compressed label such as "cache drops totals" is not an explanation. Answer the five questions in this order, then give the evidence:
+
 ```
 [SEVERITY] file:line — one-sentence defect
-Attack scenario: concrete input/state → concrete impact
+1. What the code is for: one plain sentence on what this code does and why it exists.
+2. What happens, step by step: a concrete example with made-up values, walked through each step to the wrong result. (Attack scenario: concrete input/state → concrete impact)
+3. What goes wrong and who notices: the impact, and who sees it (member, staff, auditor, on-call, or nobody until later).
+4. How likely today: whether the path is reachable now, and why.
+5. Fix and who decides: the smallest fix, and whether the author, a code owner or product decides.
 Evidence: what you read (callers, guards checked) that confirms reachability
 Area: other (<lens>)   ← only for a non-security defect; omit otherwise
 ```
+
+Nits may be one or two sentences. Put `file:line` and the evidence last when a human reads the report.
 
 ## Anti-rationalization table
 
