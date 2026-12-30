@@ -65,7 +65,7 @@ A **Validation Report** with exactly these sections:
 
 1. **Implementation Status** — ✓ / ⚠️ per phase, at a glance
 2. **Automated Verification Results** — each command run, with pass/fail and output
-3. **Code Review Findings** — three buckets: *Matches Plan* / *Deviations from Plan* (flagged against the spec) / *Potential Issues*
+3. **Code Review Findings** — three buckets: *Matches Plan* / *Deviations from Plan* (flagged against the spec) / *Potential Issues*. Write each deviation and potential issue in plain language for a person who has not read the code, answering in order: (1) what the code is for; (2) what happens, step by step, with a concrete example and made-up values; (3) what goes wrong and who notices (member, staff, auditor, on-call); (4) how likely it is today and why; (5) the fix and who decides. Put `file:line` and the evidence last. A compressed label is not an explanation.
 4. **Spec Conformance** — each spec acceptance criterion: met / unmet / needs-manual, with evidence
 5. **Manual Testing Required** — the criteria a human must confirm, and how
 6. **Recommendations** — ship / fix-then-ship / escalate, with the deny-list flag set if auth/billing/credentials/deletion were touched
