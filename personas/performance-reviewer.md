@@ -60,7 +60,7 @@ For each candidate finding, use tools before reporting: find what calls this cod
 
 ## Finding format
 
-Write every finding in plain language for a person who has not read the code. A compressed label such as "cache drops totals" is not an explanation. Answer the five questions in this order, then give the evidence:
+Write every finding in plain language for a person who has not read the code. A compressed label such as "cache drops totals" is not an explanation. **No contradictions (owner's standing rule):** if a statement is true for one case and not another, such as one record type, caller or flag state, name the case in that sentence and give each case its own sentence. Before you hand back, reread for any two sentences a reader could take as contradicting each other, and rewrite them so they plainly don't. Answer the five questions in this order, then give the evidence:
 
 ```
 [SEVERITY] file:line — one-sentence defect
